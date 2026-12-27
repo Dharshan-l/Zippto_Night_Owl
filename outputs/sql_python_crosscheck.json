@@ -1,0 +1,223 @@
+{
+  "total_checks": 24,
+  "passed": 24,
+  "failed": 0,
+  "q12_validation": {
+    "free_delivery_users": 21098,
+    "control_users": 20902,
+    "total_users": 42000,
+    "srm_chi2": 0.9147,
+    "srm_p_value": 0.3389,
+    "srm_pass_01": true,
+    "city_balance_chi2": 2.4062,
+    "city_balance_df": 3,
+    "city_balance_p_value": 0.4953,
+    "city_balance_pass_05": true,
+    "welch_test": {
+      "treat_mean": 0.746706,
+      "ctrl_mean": 0.650129,
+      "diff": 0.096577,
+      "lift_pct": 14.854998,
+      "se": 0.01511,
+      "t_stat": 6.391414,
+      "p_value": 1.6436e-10,
+      "ci_95_lo": 0.066961,
+      "ci_95_hi": 0.126192,
+      "significant_05": true
+    }
+  },
+  "checks": [
+    {
+      "question": "Q1",
+      "metric": "delivered_orders",
+      "sql_value": 316981.0,
+      "python_value": 316981.0,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q2",
+      "metric": "net_gmv_Bengaluru",
+      "sql_value": 32123771.74,
+      "python_value": 32123771.74,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q2",
+      "metric": "net_gmv_Mumbai",
+      "sql_value": 29164027.49,
+      "python_value": 29164027.49,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q2",
+      "metric": "net_gmv_Gurugram",
+      "sql_value": 17017372.66,
+      "python_value": 17017372.66,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q2",
+      "metric": "net_gmv_Hyderabad",
+      "sql_value": 16815852.52,
+      "python_value": 16815852.52,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q3",
+      "metric": "night_share_pct",
+      "sql_value": 16.8904,
+      "python_value": 16.8904,
+      "abs_diff": 9e-06,
+      "status": "PASS"
+    },
+    {
+      "question": "Q4",
+      "metric": "aov_Night",
+      "sql_value": 475.08,
+      "python_value": 475.076,
+      "abs_diff": 0.004028,
+      "status": "PASS"
+    },
+    {
+      "question": "Q4",
+      "metric": "aov_Day",
+      "sql_value": 575.3,
+      "python_value": 575.3008,
+      "abs_diff": 0.000771,
+      "status": "PASS"
+    },
+    {
+      "question": "Q5",
+      "metric": "on_time_pct_Night",
+      "sql_value": 80.31,
+      "python_value": 80.3122,
+      "abs_diff": 0.00217,
+      "status": "PASS"
+    },
+    {
+      "question": "Q5",
+      "metric": "on_time_pct_Day",
+      "sql_value": 66.58,
+      "python_value": 66.584,
+      "abs_diff": 0.004016,
+      "status": "PASS"
+    },
+    {
+      "question": "Q6",
+      "metric": "cm_per_order_Night",
+      "sql_value": -21.52,
+      "python_value": -21.52,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q6",
+      "metric": "cm_per_order_Day",
+      "sql_value": 97.17,
+      "python_value": 97.17,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q7",
+      "metric": "night_cm_Hyderabad",
+      "sql_value": -52.14,
+      "python_value": -52.14,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q7",
+      "metric": "night_cm_Gurugram",
+      "sql_value": -50.65,
+      "python_value": -50.65,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q7",
+      "metric": "night_cm_Mumbai",
+      "sql_value": -9.41,
+      "python_value": -9.41,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q7",
+      "metric": "night_cm_Bengaluru",
+      "sql_value": -1.77,
+      "python_value": -1.77,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q8",
+      "metric": "night_repeat_rate_pct",
+      "sql_value": 85.72,
+      "python_value": 85.7159,
+      "abs_diff": 0.004121,
+      "status": "PASS"
+    },
+    {
+      "question": "Q9",
+      "metric": "gmv_refund_rate_pct_Night",
+      "sql_value": 2.72,
+      "python_value": 2.7188,
+      "abs_diff": 0.001248,
+      "status": "PASS"
+    },
+    {
+      "question": "Q9",
+      "metric": "gmv_refund_rate_pct_Day",
+      "sql_value": 1.81,
+      "python_value": 1.8104,
+      "abs_diff": 0.000398,
+      "status": "PASS"
+    },
+    {
+      "question": "Q10",
+      "metric": "duplicate_rows_removed",
+      "sql_value": 3702.0,
+      "python_value": 3702.0,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q11",
+      "metric": "raw_utc_rows",
+      "sql_value": 102224.0,
+      "python_value": 102224.0,
+      "abs_diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "question": "Q12",
+      "metric": "free_delivery_orders_per_user",
+      "sql_value": 0.7467,
+      "python_value": 0.7467,
+      "abs_diff": 6e-06,
+      "status": "PASS"
+    },
+    {
+      "question": "Q12",
+      "metric": "control_orders_per_user",
+      "sql_value": 0.6501,
+      "python_value": 0.6501,
+      "abs_diff": 2.9e-05,
+      "status": "PASS"
+    },
+    {
+      "question": "Q12",
+      "metric": "lift_pct",
+      "sql_value": 14.85,
+      "python_value": 14.855,
+      "abs_diff": 0.004998,
+      "status": "PASS"
+    }
+  ]
+}

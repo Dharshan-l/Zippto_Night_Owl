@@ -1,0 +1,286 @@
+{
+  "forecast_4wk": {
+    "chosen_model": "OLS Day-of-Week Mean (Steady-State W12\u2013W16, 35 days)",
+    "best_backtest_model_key": "OLS DOW Mean (Steady-State W12-W14)",
+    "backtest_window": "Train: W9\u2013W14 (42 days) | Validate: W15\u2013W16 (14 days)",
+    "backtest_models": {
+      "Seasonal Naive (Prior Week Same DOW)": {
+        "mae": 19.36,
+        "rmse": 27.33,
+        "mape_pct": 3.91,
+        "bias_orders_per_day": 12.07
+      },
+      "OLS Trend + DOW (W9-W14)": {
+        "mae": 23.6,
+        "rmse": 26.7,
+        "mape_pct": 4.61,
+        "bias_orders_per_day": -18.19
+      },
+      "OLS DOW Mean (W9-W14, no trend)": {
+        "mae": 23.4,
+        "rmse": 29.34,
+        "mape_pct": 4.76,
+        "bias_orders_per_day": 21.98
+      },
+      "OLS DOW Mean (Steady-State W12-W14)": {
+        "mae": 16.12,
+        "rmse": 20.34,
+        "mape_pct": 3.24,
+        "bias_orders_per_day": 3.69
+      }
+    },
+    "daily_trend_slope_all_w9_w16": -1.053,
+    "daily_trend_slope_steady_w12_w16": -0.031,
+    "dow_spread_pct_max_vs_min": 5.69,
+    "dow_profile_w9_w16": {
+      "Monday": 516.8,
+      "Tuesday": 530.0,
+      "Wednesday": 538.5,
+      "Thursday": 509.5,
+      "Friday": 526.2,
+      "Saturday": 520.8,
+      "Sunday": 526.1
+    },
+    "dow_profile_w12_w16": {
+      "Monday": 499.8,
+      "Tuesday": 521.2,
+      "Wednesday": 525.4,
+      "Thursday": 489.2,
+      "Friday": 517.4,
+      "Saturday": 504.8,
+      "Sunday": 510.2
+    },
+    "weekly_historical": [
+      {
+        "week_num": 9,
+        "date_start": "2026-09-28",
+        "date_end": "2026-10-04",
+        "orders": 3946,
+        "avg_daily": 563.7
+      },
+      {
+        "week_num": 10,
+        "date_start": "2026-10-05",
+        "date_end": "2026-10-11",
+        "orders": 3766,
+        "avg_daily": 538.0
+      },
+      {
+        "week_num": 11,
+        "date_start": "2026-10-12",
+        "date_end": "2026-10-18",
+        "orders": 3791,
+        "avg_daily": 541.6
+      },
+      {
+        "week_num": 12,
+        "date_start": "2026-10-19",
+        "date_end": "2026-10-25",
+        "orders": 3560,
+        "avg_daily": 508.6
+      },
+      {
+        "week_num": 13,
+        "date_start": "2026-10-26",
+        "date_end": "2026-11-01",
+        "orders": 3538,
+        "avg_daily": 505.4
+      },
+      {
+        "week_num": 14,
+        "date_start": "2026-11-02",
+        "date_end": "2026-11-08",
+        "orders": 3637,
+        "avg_daily": 519.6
+      },
+      {
+        "week_num": 15,
+        "date_start": "2026-11-09",
+        "date_end": "2026-11-15",
+        "orders": 3567,
+        "avg_daily": 509.6
+      },
+      {
+        "week_num": 16,
+        "date_start": "2026-11-16",
+        "date_end": "2026-11-22",
+        "orders": 3538,
+        "avg_daily": 505.4
+      }
+    ],
+    "weekly_forecast": [
+      {
+        "week": 17,
+        "date_range": "2026-11-23 to 2026-11-29",
+        "forecast_orders": 3568.0,
+        "avg_daily_orders": 509.7,
+        "lo_80": 3498.0,
+        "hi_80": 3638.0,
+        "lo_95": 3461.0,
+        "hi_95": 3675.0
+      },
+      {
+        "week": 18,
+        "date_range": "2026-11-30 to 2026-12-06",
+        "forecast_orders": 3568.0,
+        "avg_daily_orders": 509.7,
+        "lo_80": 3498.0,
+        "hi_80": 3638.0,
+        "lo_95": 3461.0,
+        "hi_95": 3675.0
+      },
+      {
+        "week": 19,
+        "date_range": "2026-12-07 to 2026-12-13",
+        "forecast_orders": 3568.0,
+        "avg_daily_orders": 509.7,
+        "lo_80": 3498.0,
+        "hi_80": 3638.0,
+        "lo_95": 3461.0,
+        "hi_95": 3675.0
+      },
+      {
+        "week": 20,
+        "date_range": "2026-12-14 to 2026-12-20",
+        "forecast_orders": 3568.0,
+        "avg_daily_orders": 509.7,
+        "lo_80": 3498.0,
+        "hi_80": 3638.0,
+        "lo_95": 3461.0,
+        "hi_95": 3675.0
+      }
+    ],
+    "forecast_4wk_total_orders": 14272.0,
+    "forecast_avg_daily_orders": 509.7,
+    "forecast_next_week_w17": {
+      "week": 17,
+      "date_range": "2026-11-23 to 2026-11-29",
+      "forecast_orders": 3568.0,
+      "avg_daily_orders": 509.7,
+      "lo_80": 3498.0,
+      "hi_80": 3638.0,
+      "lo_95": 3461.0,
+      "hi_95": 3675.0
+    },
+    "city_4wk_forecast": [
+      {
+        "city": "Bengaluru",
+        "share_w12_w16_pct": 34.0,
+        "forecast_4wk_orders": 4852.0,
+        "forecast_avg_daily": 173.3,
+        "forecast_orders_per_store_night": 43.32
+      },
+      {
+        "city": "Mumbai",
+        "share_w12_w16_pct": 30.78,
+        "forecast_4wk_orders": 4394.0,
+        "forecast_avg_daily": 156.9,
+        "forecast_orders_per_store_night": 39.23
+      },
+      {
+        "city": "Gurugram",
+        "share_w12_w16_pct": 18.07,
+        "forecast_4wk_orders": 2579.0,
+        "forecast_avg_daily": 92.1,
+        "forecast_orders_per_store_night": 23.03
+      },
+      {
+        "city": "Hyderabad",
+        "share_w12_w16_pct": 17.15,
+        "forecast_4wk_orders": 2447.0,
+        "forecast_avg_daily": 87.4,
+        "forecast_orders_per_store_night": 21.85
+      }
+    ],
+    "last_actual_week_w16_orders": 3538
+  },
+  "night_user_day_halo": {
+    "night_users": 8968,
+    "day_only_users": 33032,
+    "pre_launch_day_orders": {
+      "treat_mean": 3.4539,
+      "ctrl_mean": 3.3991,
+      "diff": 0.0548,
+      "lift_pct": 1.61,
+      "se": 0.0362,
+      "t_stat": 1.5135,
+      "p_value": 0.13015711183815393,
+      "p_str": "0.1302",
+      "ci_95_lo": -0.0162,
+      "ci_95_hi": 0.1258
+    },
+    "post_launch_day_orders": {
+      "treat_mean": 3.4391,
+      "ctrl_mean": 3.4373,
+      "diff": 0.0018,
+      "lift_pct": 0.05,
+      "se": 0.0364,
+      "t_stat": 0.0499,
+      "p_value": 0.9602103215200033,
+      "p_str": "0.9602",
+      "ci_95_lo": -0.0694,
+      "ci_95_hi": 0.0731
+    },
+    "diff_in_diff_day_change": {
+      "treat_mean": -0.0148,
+      "ctrl_mean": 0.0382,
+      "diff": -0.053,
+      "lift_pct": -138.85,
+      "se": 0.0312,
+      "t_stat": -1.7014,
+      "p_value": 0.08887594453800451,
+      "p_str": "0.0889",
+      "ci_95_lo": -0.1141,
+      "ci_95_hi": 0.0081
+    },
+    "causal_experiment_day_orders": {
+      "treat_mean": 3.4539,
+      "ctrl_mean": 3.4213,
+      "diff": 0.0326,
+      "lift_pct": 0.95,
+      "se": 0.0299,
+      "t_stat": 1.0912,
+      "p_value": 0.27516376799113607,
+      "p_str": "0.2752",
+      "ci_95_lo": -0.026,
+      "ci_95_hi": 0.0912
+    },
+    "by_night_order_bucket": [
+      {
+        "night_orders_bucket": "0",
+        "users": 33032,
+        "pre_day_orders_avg": 3.399,
+        "post_day_orders_avg": 3.437,
+        "delta_day_orders": 0.038
+      },
+      {
+        "night_orders_bucket": "1",
+        "users": 1281,
+        "pre_day_orders_avg": 3.34,
+        "post_day_orders_avg": 3.425,
+        "delta_day_orders": 0.086
+      },
+      {
+        "night_orders_bucket": "2",
+        "users": 2056,
+        "pre_day_orders_avg": 3.459,
+        "post_day_orders_avg": 3.445,
+        "delta_day_orders": -0.015
+      },
+      {
+        "night_orders_bucket": "3",
+        "users": 2060,
+        "pre_day_orders_avg": 3.499,
+        "post_day_orders_avg": 3.451,
+        "delta_day_orders": -0.048
+      },
+      {
+        "night_orders_bucket": "4+",
+        "users": 3571,
+        "pre_day_orders_avg": 3.466,
+        "post_day_orders_avg": 3.434,
+        "delta_day_orders": -0.032
+      }
+    ]
+  }
+}
