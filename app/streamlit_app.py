@@ -390,19 +390,22 @@ section[data-testid="stSidebar"] .stRadio p {
     font-size: 11px; font-weight: 500; color: #6B7280;
 }
 
-.ins-tile-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
-.ins-tile-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ins-tile-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.ins-tile-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ins-tile {
     background: #F5F6F5; border: 1px solid #ECEEEB;
     border-radius: 10px; padding: 11px 12px;
+    overflow: hidden; min-width: 0; box-sizing: border-box;
 }
-.ins-tile-lbl { font-size: 11px; font-weight: 500; color: #6B7280; margin-bottom: 5px; }
-.ins-tile-body { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
-.ins-tile-val { font-size: 18px; font-weight: 700; color: #111827; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.ins-tile-sub { font-size: 10.5px; color: #6B7280; margin-top: 3px; }
+.ins-tile-lbl { font-size: 11px; font-weight: 500; color: #6B7280; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ins-tile-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ins-tile-body.wide { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.ins-tile-val { font-size: 17px; font-weight: 700; color: #111827; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.ins-tile-sub { font-size: 10.5px; color: #6B7280; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ins-tile-sub.pos { color: #16A34A; font-weight: 600; }
 .ins-tile-sub.neg { color: #DC2626; font-weight: 600; }
-.ins-tile img { display: block; flex-shrink: 0; }
+.ins-tile img.spark-full { display: block; width: 100%; height: 24px; max-width: 100%; object-fit: fill; }
+.ins-tile img.spark-wide { display: block; width: 120px; max-width: 46%; height: 30px; flex-shrink: 1; }
 
 /* Risks & Alert Card (Exact Insightly style!) */
 .ins-alert-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
@@ -621,12 +624,14 @@ def kpi_top(label: str, value: str, delta: str, foot: str, icon: str, delta_tone
 
 
 def sub_tile(label: str, value: str, sub: str, spark_vals: list[float], color: str = "#215B46", sub_cls: str = "", wide: bool = False) -> str:
-    uri = sparkline_uri(spark_vals, color=color, w=130 if wide else 68, h=30 if wide else 24)
+    uri = sparkline_uri(spark_vals, color=color, w=130 if wide else 110, h=30 if wide else 24)
+    body_cls = "ins-tile-body wide" if wide else "ins-tile-body"
+    img_cls = "spark-wide" if wide else "spark-full"
     return (
         f'<div class="ins-tile">'
         f'<div class="ins-tile-lbl">{label}</div>'
-        f'<div class="ins-tile-body"><div><div class="ins-tile-val">{value}</div><div class="ins-tile-sub {sub_cls}">{sub}</div></div>'
-        f'<img src="{uri}" alt="trend"/></div>'
+        f'<div class="{body_cls}"><div style="min-width:0;"><div class="ins-tile-val">{value}</div><div class="ins-tile-sub {sub_cls}">{sub}</div></div>'
+        f'<img class="{img_cls}" src="{uri}" alt="trend"/></div>'
         f'</div>'
     )
 
@@ -638,7 +643,8 @@ def style_fig(fig: go.Figure, title: str = "", height: int = 360, show_legend: b
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=P["sub"], size=12),
-        margin=dict(t=56 if title else 26, b=44, l=54, r=36),
+        margin=dict(t=56 if title else 26, b=52, l=56, r=36),
+        modebar=dict(bgcolor="rgba(255,255,255,0.88)", color="#6B7280", activecolor="#215B46"),
         showlegend=show_legend,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0, font=dict(size=11.5, color=P["sub"]), bgcolor="rgba(0,0,0,0)"),
         hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#CBD5E1", font=dict(size=12, color="#111827")),
@@ -1051,17 +1057,53 @@ elif active_page == "Night vs Day":
     with c1:
         if len(nd_n) > 0:
             rn = comp_df[comp_df["Period"] == "Night"].iloc[0]
-            fig_wf = go.Figure(go.Waterfall(
-                measure=["absolute", "relative", "total", "relative", "relative", "relative", "total"],
-                x=["Goods Margin<br>(22%)", "Delivery<br>Fee", "Net<br>Revenue", "Rider<br>Cost", "Packaging", "Store<br>Cost", "CM / Order"],
-                y=[rn["Goods Margin 22% (₹)"], rn["Delivery Fee (₹)"], 0, -rn["Rider Cost (₹)"], -rn["Packaging (₹)"], -rn["Store Cost (₹)"], 0],
-                text=[f"₹{rn['Goods Margin 22% (₹)']:.2f}", f"+₹{rn['Delivery Fee (₹)']:.2f}", f"₹{rn['Net Revenue (₹)']:.2f}", f"−₹{rn['Rider Cost (₹)']:.2f}", f"−₹{rn['Packaging (₹)']:.2f}", f"−₹{rn['Store Cost (₹)']:.2f}", f"₹{rn['CM / Order (₹)']:+.2f}"],
-                textposition="outside",
-                increasing=dict(marker=dict(color=P["green"])), decreasing=dict(marker=dict(color=P["red"])), totals=dict(marker=dict(color=P["forest"])),
-                connector=dict(line=dict(color="#CBD5E1", width=1)),
+            gm_v = float(rn["Goods Margin 22% (₹)"])
+            df_v = float(rn["Delivery Fee (₹)"])
+            nr_v = float(rn["Net Revenue (₹)"])
+            rd_v = float(rn["Rider Cost (₹)"])
+            pk_v = float(rn["Packaging (₹)"])
+            st_v = float(rn["Store Cost (₹)"])
+            cm_v = float(rn["CM / Order (₹)"])
+
+            wf_labels = ["Goods Margin<br>(22%)", "Delivery<br>Fee", "Net<br>Revenue", "Rider<br>Cost", "Packaging", "Store<br>Cost", "CM / Order"]
+            wf_bases = [0.0, gm_v, 0.0, nr_v, nr_v - rd_v, nr_v - rd_v - pk_v, 0.0]
+            wf_heights = [gm_v, df_v, nr_v, -rd_v, -pk_v, -st_v, cm_v]
+            wf_colors = [
+                P["forest"],   # Goods Margin (22%)
+                P["green"],    # Delivery Fee (+)
+                P["blue"],     # Net Revenue (subtotal)
+                "#EF4444",     # Rider Cost (-)
+                P["amber"],    # Packaging (-)
+                "#DC2626",     # Night Store Cost (-)
+                "#991B1B" if cm_v < 0 else P["forest"],  # Final CM / Order
+            ]
+            wf_text = [
+                f"₹{gm_v:.2f}", f"+₹{df_v:.2f}", f"₹{nr_v:.2f}",
+                f"−₹{rd_v:.2f}", f"−₹{pk_v:.2f}", f"−₹{st_v:.2f}", f"₹{cm_v:+.2f}",
+            ]
+            fig_wf = go.Figure(go.Bar(
+                x=wf_labels, y=wf_heights, base=wf_bases,
+                marker=dict(color=wf_colors, line=dict(width=0)),
+                text=wf_text, textposition="outside",
+                textfont=dict(size=11, color="#111827"),
+                cliponaxis=False,
             ))
-            fig_wf.update_layout(yaxis_title="₹ per Order", yaxis_range=[min(-48, rn["CM / Order (₹)"] * 1.6), rn["Net Revenue (₹)"] * 1.25])
-            st.plotly_chart(style_fig(fig_wf, "Night Unit Economics Bridge (₹ / order)", 400, False), width="stretch")
+            # Subtle horizontal connector guides
+            steps_y = [gm_v, nr_v, nr_v, nr_v - rd_v, nr_v - rd_v - pk_v, cm_v]
+            for idx_s, sy in enumerate(steps_y):
+                fig_wf.add_shape(
+                    type="line", x0=idx_s + 0.4, x1=idx_s + 0.6, y0=sy, y1=sy,
+                    line=dict(color="#CBD5E1", width=1.1, dash="dot"),
+                )
+            fig_wf.add_hline(y=0, line_color="#94A3B8", line_width=1)
+            fig_wf.update_layout(
+                yaxis_title="₹ per Order",
+                yaxis_range=[min(-45, cm_v * 1.9), nr_v * 1.24],
+                xaxis=dict(tickfont=dict(size=11, color="#374151")),
+            )
+            fig_wf = style_fig(fig_wf, "Night Unit Economics Bridge (₹ / order)", 425, False)
+            fig_wf.update_layout(margin=dict(t=56, b=76, l=56, r=24))
+            st.plotly_chart(fig_wf, width="stretch")
     with c2:
         if len(comp_df) == 2:
             mdf = pd.DataFrame({
