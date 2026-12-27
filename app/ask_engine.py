@@ -80,7 +80,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
     # 2. Highest / best / lowest night revenue or GMV by city
     if match_any([r"(highest|top|best|most|lowest|worst|rank).*(night).*(revenue|gmv|sales)", r"(city).*(night).*(revenue|gmv)", r"net gmv.*city", r"gmv.*by city"]):
         if "night" in q:
-            g = night.groupby("city_clean").agg(
+            g = night.groupby("city_clean", observed=True).agg(
                 orders=("order_id", "count"),
                 gross_gmv=("gmv", "sum"),
                 net_gmv=("net_gmv", "sum"),
@@ -99,7 +99,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
                 "data_table": g.round(2),
             }
         else:
-            g = post.groupby("city_clean").agg(
+            g = post.groupby("city_clean", observed=True).agg(
                 orders=("order_id", "count"),
                 gross_gmv=("gmv", "sum"),
                 refund_gmv=("refund_gmv", "sum"),
@@ -145,7 +145,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
 
     # 4. Worst / best delivery performance or SLA / on-time
     if match_any([r"delivery performance", r"on.?time", r"\bsla\b", r"slowest", r"fastest", r"delivered.?min", r"delivery time"]):
-        city_del = post.groupby(["city_clean", "period"]).agg(
+        city_del = post.groupby(["city_clean", "period"], observed=True).agg(
             orders=("order_id", "count"),
             on_time_pct=("on_time", lambda s: round(s.mean() * 100, 2)),
             avg_delivered_min=("delivered_minutes", lambda s: round(s.mean(), 2)),
@@ -165,7 +165,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
                 "calculation": "on_time_pct = AVG(delivered_minutes <= promised_minutes) * 100 on cleaned delivered orders since launch.",
                 "data_table": sub,
             }
-        sub = post.groupby("city_clean").agg(
+        sub = post.groupby("city_clean", observed=True).agg(
             orders=("order_id", "count"),
             on_time_pct=("on_time", lambda s: round(s.mean() * 100, 2)),
             avg_delivered_min=("delivered_minutes", lambda s: round(s.mean(), 2)),
@@ -186,7 +186,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
 
     # 5. Repeat rate
     if match_any([r"repeat", r"retention", r"returning", r"2 or more"]):
-        nc = night.groupby("customer_id").size()
+        nc = night.groupby("customer_id", observed=True).size()
         n_cust = int(len(nc))
         n_rep = int((nc >= 2).sum())
         rate = n_rep / n_cust * 100.0
@@ -309,7 +309,7 @@ def answer_question(question: str, ctx: dict[str, Any] | None = None) -> dict[st
                 f"— night baskets are **₹{day['gmv'].mean()-night['gmv'].mean():.2f} (-{(1-night['gmv'].mean()/day['gmv'].mean())*100:.1f}%) smaller**."
             ),
             "calculation": "AVG(gmv) on cleaned delivered orders since launch (W9–W16).",
-            "data_table": post.groupby("period")["gmv"].agg(["count", "mean", "median"]).round(2).reset_index(),
+            "data_table": post.groupby("period", observed=True)["gmv"].agg(["count", "mean", "median"]).round(2).reset_index(),
         }
 
     # 10. Data quality / duplicates / UTC
